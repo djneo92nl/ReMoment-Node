@@ -1,4 +1,4 @@
-# ReMoment Node as installed by the .deb (node/packaging). The manual example is ../dist/remoment-node.service.
+# ReMoment Node as installed by the .deb (packaging/). The manual example is dist/remoment-node.service.
 # Roles that need a device (ripper, line-in) or a writable volume (sync-target) are opened with a drop-in: see
 # /lib/systemd/system/remoment-node.service.d/ and docs/architecture/node-agent.md. Unverified on a real Pi.
 [Unit]

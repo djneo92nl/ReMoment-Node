@@ -1,5 +1,5 @@
 # ReMoment Node: static builds, no cgo. Output in dist/.
-VERSION ?= $(shell cat ../VERSION 2>/dev/null || echo dev)
+VERSION ?= $(shell cat VERSION 2>/dev/null || echo dev)
 BUILD   ?= 0
 LDFLAGS := -s -w -X main.version=$(VERSION) -X main.buildNumber=$(BUILD)
 

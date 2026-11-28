@@ -1,11 +1,13 @@
 # ReMoment Node
 
+Part of [ReMoment Server](https://github.com/djneo92nl/ReMoment-Server). Comments and docs here that mention `docs/...` mean that repo (`docs/architecture/node-agent.md`, `node-ripper.md`, `offline-sync.md`).
+
 Headless agent for a Pi or another Linux box (workstream 18; plan and decisions in `docs/architecture/node-agent.md`).
 
 Status: **phase N1 (hello node) plus the N3 line-in and N2 ripper roles (against fakes, unverified on hardware).** It registers as a `node` client, waits for the admin to approve it in Settings › Clients, sends a heartbeat every 30 s, listens for the MQTT doorbell and runs fixed job types fetched over REST. Job types: `ping`, for the `sync-target` role `sync.scan` / `sync.claim` / `sync.apply` (see below), for the `line-in` role `line_in.start` / `line_in.stop` and for the `ripper` role `ripper.status` / `ripper.rip` (see below). Go, stdlib plus the Paho MQTT client, no cgo.
 
 ```bash
-cd node
+cd ReMoment-Node
 make test            # go vet + go test
 make build           # dist/remoment-node-linux-{armv7,arm64,amd64}
 REMOMENT_NODE_SERVER=http://remoment.local REMOMENT_NODE_STATE_DIR=/tmp/node go run .
